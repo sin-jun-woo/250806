@@ -91,8 +91,6 @@ const PaymentForm = ({ getPaymentFormData }) => {
             {/* 따라서 state의 Date 객체를 toISOString()을 사용해 해당 형식으로 변환해줍니다. */}
             <input
               type="date"
-              min="2019-01-01"
-              max="2022-12-31" // 날짜 선택 범위를 제한합니다.
               value={objectState.today.toISOString().split("T")[0]}
               onChange={inputDateHandler}
             />

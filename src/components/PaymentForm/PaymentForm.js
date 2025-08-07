@@ -38,7 +38,7 @@ const PaymentForm = ({ getPaymentFormData }) => {
     // 날짜 입력값(문자열)을 JavaScript의 Date 객체로 변환하여 상태를 업데이트합니다.
     setObjectState((prevState) => ({
       ...prevState,
-      today: new Date(event.target.value),
+      today: event.target.value,
     }));
   };
 
@@ -88,10 +88,9 @@ const PaymentForm = ({ getPaymentFormData }) => {
           <div className="new-payment__control">
             <label>날짜</label>
             {/* <input type="date">는 'YYYY-MM-DD' 형식의 문자열을 value로 받습니다. */}
-            {/* 따라서 state의 Date 객체를 toISOString()을 사용해 해당 형식으로 변환해줍니다. */}
             <input
               type="date"
-              value={objectState.today.toISOString().split("T")[0]}
+              value={objectState.today}
               onChange={inputDateHandler}
             />
           </div>
